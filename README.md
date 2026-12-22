@@ -22,9 +22,24 @@
 
 ```
 README.md              本文件
+AGENTS.md              各类 Agent 框架的公共入口（何时看 skill、安全边界）
+skills/                Agent Skill 插槽（内置 easyeda-cli，拉仓库即可用）
+  easyeda-cli/         上游 easyeda/easyeda-cli-skill（Apache-2.0）
+bin/eda.ps1, eda.sh    自动定位 lceda-pro / easyeda-pro 并转发参数
+mcp/                   MCP 接入样例（lceda-pro --mcp stdio）
+scripts/install-skill.* 把 skill 复制到 Claude Code 技能目录
+.cursor/rules/         Cursor 规则入口
 docs/赛事规范.md        赛事规则速查
 docs/立项.md            公开版立项说明
 ```
+
+## 拉取后用（快速开始）
+
+1. 安装嘉立创EDA专业版桌面端 **v4.1.70+**（建议最新；本机实测 4.1.128）。
+2. 需要 EDA 操作时，Agent 读 `AGENTS.md` → `skills/easyeda-cli/SKILL.md`：
+   - Claude Code：`scripts/install-skill.ps1 -Target claude`（或 `.sh`）
+   - MCP 型 Agent：按 `mcp/README.md` 配置 `lceda-pro --mcp stdio`
+3. 先跑 `bin/eda.ps1 --help`（或 `./bin/eda.sh --help`）确认 CLI 可用。
 
 ## 待办
 

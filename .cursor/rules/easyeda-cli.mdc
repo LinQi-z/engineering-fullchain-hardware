@@ -1,0 +1,10 @@
+---
+description: 调用嘉立创EDA时加载 easyeda-cli skill
+globs: []
+alwaysApply: false
+---
+当任务需要操作嘉立创EDA（读取/修改 .eprj3、导出网表/BOM/Gerber/STEP、查询 API）时：
+
+1. 先读 `skills/easyeda-cli/SKILL.md`，按其中「先探测、再执行」的规则调用 `bin/eda`（或 `lceda-pro`）。
+2. 命令/选项/API 以本机 `lceda-pro --help` 与 `doc` 输出为准。
+3. 不要关闭用户会话，不要运行 `stop`/`abort`/`activate`；写文件前确认目标。
