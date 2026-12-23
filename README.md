@@ -25,9 +25,9 @@
 
 - 仓库骨架与赛事规范材料已建立。
 - **参赛方向**：AI Agent 赛道 · 方向 1「许愿式硬件开发」——从一句产品构想出发，自动拆解功能指标、器件选型、成本与结构约束，端到端生成可编辑的原理图、PCB、BOM 与全套制造文件；用户追加或变更需求后，在原工程上精准完成增量改版，完整保留已锁定的设计约束，并闭环复验电气规则、可制造性与受影响的关键指标（该方向为赛事参考方向；本仓库本轮实际范围见「赛期范围」）。
-- **首个可复现交付（里程碑）**：硬件—固件引脚与配置一致性 Agent。
+- **首个可复现交付（里程碑）**：硬件—固件引脚与配置一致性 Agent（555 示例是面向方向 1 的示例，与里程碑分别计）。
 - **已有首个真实工程示例**：`examples/555-breathing-led`（555 呼吸灯板 v0.2，锂电 + Type-C 充电）——通过嘉立创EDA专业版 CLI 完成原理图、PCB、ERC/DRC 与制造文件导出；行为级数值仿真与 ngspice 器件级瞬态**均通过**（未打板）。
-  - 工程为云端 ONLINE 工程，尚无本地 `.eprj3`；`.epro2` 与 Gerber/BOM/PnP/STEP 等导出件留存于生产副本，未随公开仓库提交。
+  - 工程为云端 ONLINE 工程，尚无本地 `.eprj3`；`.epro2` 与 Gerber/BOM/PnP/网表/原理图等导出件已随示例提交（`examples/555-breathing-led/deliverables/`；STEP 10.8 MB 未入库）。
   - 仿真脚本与结果可复现（见 `examples/555-breathing-led/`）；EDA 操作目前记录为步骤说明，尚未封装成一键脚本；固件部分未开始。
 - 按赛事规则，提交前仍需补齐可复现闭环代码/工程文件与最终作品说明。
 
@@ -51,8 +51,9 @@ scripts/install-skill.* 把 skill 复制到 Claude Code 技能目录
 .cursor/rules/         Cursor 规则入口
 docs/赛事规范.md        赛事规则速查
 docs/立项.md            公开版立项说明
+docs/Agent工作流.md      Agent 端到端工作流（实际做法、脚本与自动化程度）
 examples/              示例（555 呼吸灯板 v0.2：行为级 + ngspice 器件级仿真通过）
-  555-breathing-led/    设计说明、开发记录（时间线）、仿真报告、行为级与 ngspice 仿真脚本及结果
+  555-breathing-led/    设计说明、开发记录（时间线）、仿真报告、行为级与 ngspice 仿真脚本及结果、deliverables/（制造导出件）
 ```
 
 ## 拉取后用（快速开始）
@@ -62,6 +63,7 @@ examples/              示例（555 呼吸灯板 v0.2：行为级 + ngspice 器�
    - Claude Code：`scripts/install-skill.ps1 -Target claude`（或 `.sh`）
    - MCP 型 Agent：按 `mcp/README.md` 配置 `lceda-pro --mcp stdio`
 3. 先跑 `bin/eda.ps1 --help`（或 `./bin/eda.sh --help`）确认 CLI 可用。
+4. 验证示例：`python examples/555-breathing-led/verify_example.py`（校验导出件 sha256 与仿真结果）。
 
 ## 待办
 
