@@ -1,0 +1,108 @@
+* 555 呼吸灯板 v0.2 · ngspice 器件级瞬态（2026-12-23）
+* 对应 555 呼吸灯板 v0.2 电路（网表 12 网络）
+* 供电：VCC=4.2V（另跑 5.0V）；NE555 用公开晶体管级模型（cslammy/spice_models NE555.lib）
+* Q1 S8050 NPN；LED 绿灯 Vf≈2V；R4=100、R5=100、R1=10k、R2=100k、R3=10k、C1=10u、C2=100u、C3=100n
+
+.param VCCV=4.2
+
+* --- 电源 ---
+VCC vcc 0 DC {VCCV}
+* 0V 采样源串在 LED 阳极：i(Vled) 用于测 LED 电流
+Vled vcc led_a DC 0
+
+* --- NE555 定时网络 ---
+R1 vcc disch 10k
+R2 disch thresh 100k
+C1 thresh 0 10u
+C3 cont 0 100n
+
+* --- RC 积分 ---
+R3 out base 10k
+C2 base 0 100u
+
+* --- 低边共射驱动 + LED ---
+D1 led_a led_k LED_GREEN
+R4 led_k q1c 100
+Q1 q1c base q1e S8050
+R5 q1e 0 100
+
+* --- NE555 子电路 ---
+XU1 0 thresh out vcc cont thresh disch vcc NE555
+
+* --- 器件模型 ---
+.model S8050 NPN(IS=1e-14 BF=200 VAF=100 IKF=0.5 RB=10 RC=1 RE=0.1 CJC=10p CJE=20p TF=0.5n)
+.model LED_GREEN D(IS=1e-20 N=1.8 RS=8 EG=2.2)
+* 555 内部晶体管模型（随 .subckt 内 .model 一并定义）
+
+.control
+set filetype=ascii
+tran 2m 12 0 2m
+meas tran vbase_max MAX v(base)
+meas tran vbase_min MIN v(base)
+meas tran iled_avg AVG i(Vled)
+meas tran iled_max MAX i(Vled)
+meas tran out_max MAX v(out)
+meas tran out_min MIN v(out)
+wrdata 555_v0.2_ngspice.csv v(out) v(thresh) v(base) i(Vled)
+alter VCC 5.0
+tran 2m 12 0 2m
+meas tran vbase_max5 MAX v(base)
+meas tran vbase_min5 MIN v(base)
+meas tran iled_avg5 AVG i(Vled)
+meas tran iled_max5 MAX i(Vled)
+meas tran out_max5 MAX v(out)
+meas tran out_min5 MIN v(out)
+wrdata 555_v0.2_ngspice_5V.csv v(out) v(thresh) v(base) i(Vled)
+quit
+.endc
+
+.subckt NE555 1 2 3 4 5 6 7 8
+* NE555 Single Precision Timer (cslammy/spice_models NE555.lib)
+* 1=GND 2=TRIGGER 3=OUTPUT 4=RESET 5=CONTROL 6=THRESHOLD 7=DISCHARGE 8=VCC
+Q1 N002 N010 N012 0 NP
+Q2 N002 6 N010 0 NP
+Q3 N003 N011 N012 0 NP
+Q4 N003 5 N011 0 NP
+R1 N012 1 10K
+Q5 N003 N003 8 0 PN
+Q6 N006 N003 8 0 PN
+Q7 N002 N002 8 0 PN
+Q8 N008 N002 8 0 PN
+Q9 N013 N004 N001 0 PN
+R2 8 N001 1K
+Q10 N023 N017 N013 0 PN
+Q11 1 N019 N017 0 PN
+Q12 N022 N016 N013 0 PN
+Q13 1 2 N016 0 PN
+Q14 N022 N023 1 0 NP
+Q15 N023 N023 1 0 NP
+R3 8 5 5K
+R4 5 N019 5K
+R5 N019 1 5K
+Q16 N008 N006 1 0 NP
+Q17 N006 N006 1 0 NP
+Q18 N014 N022 1 0 NP
+Q19 N018 N014 1 0 NP
+Q20 N015 N018 1 0 NP
+Q21 N009 N008 N014 0 NP
+Q22 N009 N009 N018 0 NP
+Q23 N004 N004 8 0 PN
+Q24 N004 N004 8 0 PN
+Q25 N015 N004 8 0 PN
+R6 N004 N009 7.5K
+R7 N015 N014 4.7K
+Q26 N024 4 N009 0 PN
+Q27 7 N024 1 0 NP
+Q28 N005 N015 N020 0 NP
+R8 8 N005 6.2K
+R9 N020 N024 100
+R10 N020 1 3.3K
+R11 N021 N020 120
+Q29 3 N021 1 0 NP
+Q30 8 N007 3 0 NP
+Q31 8 N005 N007 0 NP
+R12 N007 3 3.9K
+Q32 1 N005 3 0 PN
+.model NP NPN(BF=125 Cje=.5p Cjc=.5p Rb=500)
+.model PN PNP(BF=25 Cje=.3p Cjc=1.5p Rb=250)
+.ends
