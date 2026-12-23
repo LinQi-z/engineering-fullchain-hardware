@@ -1,0 +1,64 @@
+[
+  {
+    "vcc": 4.2,
+    "ngspice": {
+      "t_window_s": [
+        7.2,
+        12.0
+      ],
+      "freq_hz": 0.6611,
+      "period_s": 1.5127,
+      "duty_out": 0.4767,
+      "out_high_v": 2.98,
+      "out_low_v": 0.028,
+      "base_min_v": 0.737,
+      "base_max_v": 1.716,
+      "led_i_max_mA": 9.93,
+      "led_i_avg_mA": 5.225,
+      "led_conduct_pct": 100.0
+    },
+    "行为级": {
+      "freq_hz": 0.6866,
+      "period_s": 1.4565,
+      "duty_out": 0.4769,
+      "out_high_v": 2.7,
+      "out_low_v": 0.1,
+      "vc2_min_v": 0.669,
+      "vc2_max_v": 1.478,
+      "led_i_max_mA": 7.707,
+      "led_i_avg_mA": 3.649,
+      "led_conduct_pct": 95.7
+    }
+  },
+  {
+    "vcc": 5.0,
+    "ngspice": {
+      "t_window_s": [
+        7.2,
+        12.0
+      ],
+      "freq_hz": 0.6803,
+      "period_s": 1.47,
+      "duty_out": 0.4818,
+      "out_high_v": 3.656,
+      "out_low_v": 0.026,
+      "base_min_v": 0.883,
+      "base_max_v": 2.076,
+      "led_i_max_mA": 13.438,
+      "led_i_avg_mA": 7.345,
+      "led_conduct_pct": 100.0
+    },
+    "行为级": {
+      "freq_hz": 0.6866,
+      "period_s": 1.4565,
+      "duty_out": 0.4769,
+      "out_high_v": 3.5,
+      "out_low_v": 0.1,
+      "vc2_min_v": 0.753,
+      "vc2_max_v": 1.811,
+      "led_i_max_mA": 11.0,
+      "led_i_avg_mA": 5.687,
+      "led_conduct_pct": 100.0
+    }
+  }
+]

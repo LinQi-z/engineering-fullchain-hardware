@@ -1,0 +1,170 @@
+{
+  "schema": "physical-state-ir/1.0",
+  "生成": "backend.py · ngspice + Python/SymPy 路线",
+  "材料槽": {
+    "工艺": {
+      "base_material": "FR-4",
+      "copper_thickness_oz": 1,
+      "board_thickness_mm": 1.6,
+      "solder_mask_color": "green",
+      "surface_finish": "ENIG",
+      "silkscreen_color": "white",
+      "layers": 2
+    },
+    "基材": {
+      "材料": "FR-4",
+      "名称": "FR-4 环氧玻璃布",
+      "Dk": 4.4,
+      "Df": 0.02,
+      "Tg_C": 130,
+      "导热_W_mK": 0.3,
+      "CTE_ppm_K": 17,
+      "密度_kg_m3": 1850,
+      "外观": {
+        "base_color": "#2f6b3f",
+        "roughness": 0.55,
+        "metallic": 0.0
+      }
+    },
+    "铜箔": {
+      "厚度_um": 35,
+      "方阻_ohm_sq_20C": 0.000491,
+      "方阻_ohm_sq_50C": 0.000549,
+      "10mm×0.3mm走线电阻_ohm": 0.0164,
+      "导热_W_mK": 385,
+      "外观": {
+        "base_color": "#b87333",
+        "roughness": 0.25,
+        "metallic": 1.0
+      }
+    },
+    "阻焊": {
+      "颜色": "green",
+      "厚度_um": 20,
+      "Dk": 3.5,
+      "Df": 0.03,
+      "外观": {
+        "base_color": "#2f6b3f",
+        "roughness": 0.45,
+        "metallic": 0.0
+      }
+    },
+    "表面处理": {
+      "类型": "ENIG",
+      "名称": "沉金（ENIG）",
+      "接触电阻_mohm": 5,
+      "外观": {
+        "base_color": "#d4af37",
+        "roughness": 0.18,
+        "metallic": 1.0
+      }
+    },
+    "丝印": {
+      "颜色": "white",
+      "外观": {
+        "base_color": "#f2f2f2",
+        "roughness": 0.6,
+        "metallic": 0.0
+      }
+    }
+  },
+  "拉普拉斯线性段": {
+    "模型": "RC 积分器（R3=10kΩ、C2=100uF，节点 BASE）：H(s)=V_BASE(s)/V_OUT(s)",
+    "H_s": "1/(C2*R3*s + 1)",
+    "H_s_数值": "1.0/(s + 1)",
+    "tau_s": "C2*R3",
+    "极点": "-1/(C2*R3)",
+    "极点数值": {
+      "R3": 10000,
+      "C2": 0.0001,
+      "tau_s": 1.0,
+      "pole_rad_s": -1.0
+    },
+    "阶跃响应": "Heaviside(t) - exp(-t/(C2*R3))*Heaviside(t)",
+    "阶跃响应_数值": "Heaviside(t) - exp(-1.0*t)*Heaviside(t)",
+    "阶跃响应数值": "1 - exp(-t/tau)（t 单位 s）"
+  },
+  "原始对象": {
+    "网表": "555-breathing-led/deliverables/555呼吸灯板_net.net",
+    "网表网络数": 12,
+    "网表网络": [
+      "BASE",
+      "BAT_N",
+      "BAT_P",
+      "CONT",
+      "DISCH",
+      "GND",
+      "LED_K",
+      "OUT_SIG",
+      "Q1_C",
+      "Q1_E",
+      "THRESH",
+      "VCC"
+    ],
+    "Gerber条目": [
+      {
+        "name": "Gerber_TopLayer.GTL",
+        "bytes": 4808
+      },
+      {
+        "name": "Gerber_BottomLayer.GBL",
+        "bytes": 2947
+      },
+      {
+        "name": "Gerber_TopSilkscreenLayer.GTO",
+        "bytes": 14018
+      },
+      {
+        "name": "Gerber_BottomSilkscreenLayer.GBO",
+        "bytes": 631
+      },
+      {
+        "name": "Gerber_TopSolderMaskLayer.GTS",
+        "bytes": 2079
+      },
+      {
+        "name": "Gerber_BottomSolderMaskLayer.GBS",
+        "bytes": 1058
+      },
+      {
+        "name": "Gerber_TopPasteMaskLayer.GTP",
+        "bytes": 5016
+      },
+      {
+        "name": "Gerber_BoardOutlineLayer.GKO",
+        "bytes": 773
+      },
+      {
+        "name": "Gerber_DocumentLayer.GDL",
+        "bytes": 3772
+      },
+      {
+        "name": "Gerber_DrillDrawingLayer.GDD",
+        "bytes": 109159
+      },
+      {
+        "name": "Drill_PTH_Through.DRL",
+        "bytes": 941
+      },
+      {
+        "name": "Drill_NPTH_Through.DRL",
+        "bytes": 235
+      },
+      {
+        "name": "Drill_PTH_Through_Via.DRL",
+        "bytes": 533
+      },
+      {
+        "name": "FlyingProbeTesting.json",
+        "bytes": 5892
+      },
+      {
+        "name": "PCB下单必读.txt",
+        "bytes": 94
+      }
+    ],
+    "epro2_bytes": 133035,
+    "STEP_bytes": null,
+    "仿真CSV": []
+  }
+}

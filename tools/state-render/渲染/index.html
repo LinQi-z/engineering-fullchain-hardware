@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>实物状态仿真 · 555 呼吸灯板 v0.2</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Microsoft YaHei", system-ui, sans-serif; background: #0f1216; color: #e8e8e8; display: flex; height: 100vh; overflow: hidden; }
+  #view { flex: 1; position: relative; min-width: 0; }
+  #view canvas { display: block; }
+  #hint { position: absolute; left: 16px; bottom: 14px; font-size: 12px; color: #8a94a0; background: rgba(0,0,0,.4); padding: 6px 10px; border-radius: 4px; }
+  #side { width: 360px; padding: 16px 18px; overflow-y: auto; background: #161b22; border-left: 1px solid #2a313c; font-size: 13px; line-height: 1.65; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  h2 { font-size: 13px; margin: 18px 0 6px; color: #9fb4cc; border-bottom: 1px solid #2a313c; padding-bottom: 4px; }
+  label { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
+  select { background: #0f1216; color: #e8e8e8; border: 1px solid #3a4351; border-radius: 4px; padding: 3px 6px; font-size: 12px; width: 170px; }
+  .kv { display: flex; justify-content: space-between; gap: 8px; }
+  .kv span:first-child { color: #8a94a0; }
+  code { background: #0f1216; padding: 1px 5px; border-radius: 3px; color: #9ad1ff; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border: 1px solid #2a313c; padding: 3px 5px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: #9fb4cc; font-weight: normal; }
+  .warn { color: #e6b800; font-size: 12px; }
+  .muted { color: #8a94a0; font-size: 12px; }
+  #ledbar { height: 8px; background: #0f1216; border: 1px solid #3a4351; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  #ledfill { height: 100%; width: 0%; background: #5fe08a; transition: width .05s linear; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="hint">原始数据 → IR → Three.js 渲染；可切换工艺查看外观/材料槽变化。渲染仅展示，不作电路仿真证据。</div>
+<aside id="side">
+  <h1>555 呼吸灯板 v0.2 · 实物状态</h1>
+  <div class="muted">数据：Gerber 10 层 / 网表 12 网络 / 13 器件 / epro2 / BOM / ngspice 瞬态</div>
+
+  <h2>工艺选择（用户选真实工艺）</h2>
+  <label>基材 <select id="base"></select></label>
+  <label>阻焊颜色 <select id="mask"></select></label>
+  <label>表面处理 <select id="finish"></select></label>
+  <label>丝印颜色 <select id="silk"></select></label>
+  <label>铜厚 <select id="oz"></select></label>
+
+  <h2>材料槽（物理内禀）</h2>
+  <div class="kv"><span>基材 Dk / Df</span><span id="dkdf"></span></div>
+  <div class="kv"><span>基材 Tg / 导热</span><span id="tg"></span></div>
+  <div class="kv"><span>铜厚 / 方阻@20°C</span><span id="cu"></span></div>
+  <div class="kv"><span>表面处理接触电阻</span><span id="fin"></span></div>
+
+  <h2>拉普拉斯线性段（SymPy）</h2>
+  <div>RC 积分器：<code id="hs"></code></div>
+  <div>极点：<code id="pole"></code>（τ=1 s，−1 rad/s）</div>
+  <div>阶跃：<code id="step"></code></div>
+  <div class="muted">555 无稳态整体非线性，无单一 H(s)；仅线性段。</div>
+
+  <h2>器件级瞬态（ngspice 4.2 V）</h2>
+  <div class="kv"><span>频率 / 周期</span><span id="freq"></span></div>
+  <div class="kv"><span>LED 平均 / 最大电流</span><span id="led"></span></div>
+  <div class="kv"><span>LED 导通占比</span><span id="conduct"></span></div>
+  <div class="kv"><span>OUT 高 / 低</span><span id="outv"></span></div>
+  <div class="muted">LED 亮度按 ngspice 频率/占空比驱动（展示层）</div>
+  <div id="ledbar"><div id="ledfill"></div></div>
+
+  <h2>ngspice vs 行为级</h2>
+  <table id="cmp"></table>
+
+  <h2>波形（ngspice 瞬态）</h2>
+  <label>供电 <select id="wvcc"><option value="4.2">4.2 V</option><option value="5.0">5.0 V</option></select></label>
+  <canvas id="wave" width="320" height="150" style="width:100%;background:#0f1216;border:1px solid #2a313c;border-radius:4px"></canvas>
+  <div class="muted"><span style="color:#ffd166">■ OUT</span> <span style="color:#9ad1ff">■ BASE</span> <span style="color:#5fe08a">■ LED mA</span>（6–12 s；电压归一化到 VCC，电流按各自量程）</div>
+
+  <h2>边界</h2>
+  <div class="warn">仅电路与材料/工艺展示；不含 PCB 场/热/机械；不是打板验证；渲染结果不得当作仿真证据。</div>
+</aside>
+<script src="lib/three.min.js"></script>
+<script src="ir-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "schema": "material-process/1.0",
+  "note": "现实材料/工艺的自然属性表（不做机械颜色映射）。数值为公开典型值量级，正式引用前须按供应商 datasheet 替换。",
+  "base_materials": {
+    "FR-4": {
+      "name": "FR-4 环氧玻璃布",
+      "dk": 4.4,
+      "df": 0.02,
+      "tg_c": 130,
+      "thermal_conductivity_w_mk": 0.3,
+      "cte_ppm_k": 17,
+      "density_kg_m3": 1850,
+      "appearance": { "base_color": "#2f6b3f", "roughness": 0.55, "metallic": 0.0 }
+    },
+    "FR-4-HTG": {
+      "name": "高 Tg FR-4",
+      "dk": 4.2,
+      "df": 0.014,
+      "tg_c": 170,
+      "thermal_conductivity_w_mk": 0.35,
+      "cte_ppm_k": 14,
+      "density_kg_m3": 1900,
+      "appearance": { "base_color": "#2f6b3f", "roughness": 0.5, "metallic": 0.0 }
+    },
+    "Al-substrate": {
+      "name": "铝基板（MCPCB）",
+      "dk": 4.0,
+      "df": 0.02,
+      "tg_c": 150,
+      "thermal_conductivity_w_mk": 1.5,
+      "cte_ppm_k": 23,
+      "density_kg_m3": 2700,
+      "appearance": { "base_color": "#d9d9d9", "roughness": 0.35, "metallic": 1.0 }
+    },
+    "PI-flex": {
+      "name": "聚酰亚胺柔性板",
+      "dk": 3.4,
+      "df": 0.01,
+      "tg_c": 260,
+      "thermal_conductivity_w_mk": 0.12,
+      "cte_ppm_k": 20,
+      "density_kg_m3": 1420,
+      "appearance": { "base_color": "#b8860b", "roughness": 0.4, "metallic": 0.0 }
+    }
+  },
+  "copper": {
+    "resistivity_ohm_m_20c": 1.72e-8,
+    "temp_coeff_per_k": 0.00393,
+    "density_kg_m3": 8960,
+    "thermal_conductivity_w_mk": 385,
+    "oz_to_um": 35,
+    "appearance": { "base_color": "#b87333", "roughness": 0.25, "metallic": 1.0 }
+  },
+  "solder_mask": {
+    "colors": {
+      "green": { "base_color": "#2f6b3f" },
+      "black": { "base_color": "#141414" },
+      "blue": { "base_color": "#1f4e9c" },
+      "red": { "base_color": "#8b1e1e" },
+      "white": { "base_color": "#e8e8e8" },
+      "yellow": { "base_color": "#b38b00" }
+    },
+    "dk": 3.5,
+    "df": 0.03,
+    "thickness_um_default": 20,
+    "roughness": 0.45,
+    "metallic": 0.0
+  },
+  "surface_finish": {
+    "ENIG": {
+      "name": "沉金（ENIG）",
+      "appearance": { "base_color": "#d4af37", "roughness": 0.18, "metallic": 1.0 },
+      "contact_resistance_mohm": 5,
+      "solderable": true
+    },
+    "HASL": {
+      "name": "喷锡（HASL）",
+      "appearance": { "base_color": "#c0c0c0", "roughness": 0.35, "metallic": 1.0 },
+      "contact_resistance_mohm": 8,
+      "solderable": true
+    },
+    "OSP": {
+      "name": "有机保焊膜（OSP）",
+      "appearance": { "base_color": "#d8c08a", "roughness": 0.5, "metallic": 0.1 },
+      "contact_resistance_mohm": 12,
+      "solderable": true
+    }
+  },
+  "silkscreen": {
+    "colors": {
+      "white": { "base_color": "#f2f2f2" },
+      "black": { "base_color": "#1a1a1a" },
+      "yellow": { "base_color": "#e6c200" }
+    },
+    "roughness": 0.6,
+    "metallic": 0.0
+  },
+  "process_options": {
+    "base_material": ["FR-4", "FR-4-HTG", "Al-substrate", "PI-flex"],
+    "copper_thickness_oz": [1, 2],
+    "board_thickness_mm": [0.8, 1.0, 1.2, 1.6, 2.0],
+    "solder_mask_color": ["green", "black", "blue", "red", "white", "yellow"],
+    "surface_finish": ["ENIG", "HASL", "OSP"],
+    "silkscreen_color": ["white", "black", "yellow"],
+    "layers": [2, 4]
+  },
+  "baseline_process": {
+    "base_material": "FR-4",
+    "copper_thickness_oz": 1,
+    "board_thickness_mm": 1.6,
+    "solder_mask_color": "green",
+    "surface_finish": "ENIG",
+    "silkscreen_color": "white",
+    "layers": 2
+  }
+}
