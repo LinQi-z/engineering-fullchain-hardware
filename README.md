@@ -48,6 +48,8 @@ scripts/install-skill.* 把 skill 复制到 Claude Code 技能目录
 .cursor/rules/         Cursor 规则入口
 docs/赛事规范.md        赛事规则速查
 docs/立项.md            公开版立项说明
+examples/              示例（555 呼吸灯板 v0.2：行为级仿真通过）
+  555-breathing-led/    设计说明、仿真报告、仿真脚本与结果
 ```
 
 ## 拉取后用（快速开始）

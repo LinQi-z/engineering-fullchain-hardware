@@ -1,0 +1,50 @@
+[
+  {
+    "version": "v0.2",
+    "vcc": 4.2,
+    "voh": 2.7,
+    "freq_hz": 0.6866,
+    "period_s": 1.4565,
+    "duty_out": 0.4769,
+    "vc2_min": 0.669,
+    "vc2_max": 1.478,
+    "vc2_ripple": 0.81,
+    "led_i_max_mA": 7.707,
+    "led_i_avg_mA": 3.649,
+    "led_conduct_pct": 95.7,
+    "out_high_v": 2.7,
+    "out_low_v": 0.1,
+    "model": {
+      "R4_ohm": 100.0,
+      "Re_ohm": 100.0,
+      "Vbe_v": 0.7,
+      "Vf_v": 2.0,
+      "Vce_sat_v": 0.2,
+      "beta": 100.0
+    }
+  },
+  {
+    "version": "v0.2",
+    "vcc": 5.0,
+    "voh": 3.5,
+    "freq_hz": 0.6866,
+    "period_s": 1.4565,
+    "duty_out": 0.4769,
+    "vc2_min": 0.753,
+    "vc2_max": 1.811,
+    "vc2_ripple": 1.058,
+    "led_i_max_mA": 11.0,
+    "led_i_avg_mA": 5.687,
+    "led_conduct_pct": 100.0,
+    "out_high_v": 3.5,
+    "out_low_v": 0.1,
+    "model": {
+      "R4_ohm": 100.0,
+      "Re_ohm": 100.0,
+      "Vbe_v": 0.7,
+      "Vf_v": 2.0,
+      "Vce_sat_v": 0.2,
+      "beta": 100.0
+    }
+  }
+]
